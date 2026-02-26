@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inpatient Bowel Prep Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00B4A6;
+    --orange: #FF7043;
+    --yellow: #FFD600;
+    --green: #66BB6A;
+    --red: #EF5350;
+    --blue: #42A5F5;
+    --purple: #AB47BC;
+    --bg: #F5F0E8;
+    --text: #2C2C2C;
+    --card: #FFFDF9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== SCROLL-BASED LAYOUT ===== */
+  #home {
+    min-height: 100vh;
+    background: #F5EFE0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px 56px;
+    text-align: center;
+  }
+  #timeline {
+    min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: 80px;
+  }
+
+  /* ===== HOME ===== */
+  .home-icon {
+    font-size: 90px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12));
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .home-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: #2C2C2C;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .home-subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: #777;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-style: italic;
+  }
+  .lang-btn-big {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 360px;
+    border: 1.5px solid #E0D8C8;
+    border-radius: 20px;
+    padding: 22px 28px;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+    text-align: center;
+    background: white;
+  }
+  .lang-btn-big:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
+  .lang-btn-big .lang-name { font-size: 1.8rem; }
+  .lang-btn-big.en { color: #1565C0; }
+  .lang-btn-big.es { color: #BF360C; }
+  .hospital-note {
+    margin-top: 24px;
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 700;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  /* ===== TIMELINE HEADER ===== */
+  .tl-header {
+    background: linear-gradient(135deg, #00B4A6, #0097A7);
+    padding: 24px 20px 32px;
+    text-align: center;
+    position: relative;
+  }
+  .tl-header-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: white;
+    line-height: 1.2;
+  }
+  .tl-header-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 24px 20px 8px;
+    overflow-x: auto;
+    background: var(--bg);
+  }
+  .prog-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    flex: 1;
+    max-width: 90px;
+  }
+  .prog-dot {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 3px solid #ddd;
+    background: white;
+    transition: all 0.3s;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .prog-step.active .prog-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+    transform: scale(1.15);
+    box-shadow: 0 4px 16px rgba(0,180,166,0.4);
+  }
+  .prog-step.done .prog-dot { border-color: var(--green); background: var(--green); }
+  .prog-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-top: 5px;
+    text-align: center;
+    color: #888;
+    max-width: 80px;
+    line-height: 1.2;
+  }
+  .prog-step.active .prog-label { color: var(--teal); }
+  .prog-line {
+    flex: 1;
+    height: 3px;
+    background: #ddd;
+    margin-bottom: 28px;
+    max-width: 24px;
+  }
+
+  /* ===== STEP CONTENT ===== */
+  .step-content { padding: 0 16px; display: none; }
+  .step-content.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== DAY BANNER ===== */
+  .day-banner {
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .day-banner-icon { font-size: 3.5rem; }
+  .day-banner-text h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1.1;
+  }
+  .day-banner-text p { font-weight: 700; font-size: 1rem; margin-top: 4px; opacity: 0.85; }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ===== LIQUID GRID ===== */
+  .liquid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    gap: 10px;
+  }
+  .liquid-item {
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    position: relative;
+  }
+  .liquid-item .emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+  .liquid-item.yes { background: #E3F2FD; color: #1565C0; border: 2px solid #90CAF9; }
+  .liquid-item.no { background: #FFEBEE; color: #B71C1C; border: 2px solid #EF9A9A; }
+  .liquid-item.no::after {
+    content: '🚫';
+    position: absolute;
+    top: -8px; right: -8px;
+    font-size: 1.2rem;
+    background: white;
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== PREP STEPS ===== */
+  .prep-steps { counter-reset: step; }
+  .prep-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    background: #F5F5F5;
+    position: relative;
+    counter-increment: step;
+  }
+  .step-num {
+    min-width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .prep-step-body { flex: 1; }
+  .prep-step-body strong { font-size: 1rem; display: block; margin-bottom: 4px; font-weight: 900; }
+  .prep-step-body p { font-size: 0.9rem; color: #555; font-weight: 700; line-height: 1.4; }
+  .step-icon { font-size: 2rem; }
+
+  /* ===== TIME TAG ===== */
+  .time-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--orange);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    padding: 4px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    margin-right: 6px;
+  }
+  .time-tag.blue { background: var(--blue); }
+  .time-tag.purple { background: var(--purple); }
+  .time-tag.red { background: var(--red); }
+  .time-tag.green { background: var(--green); }
+
+  /* ===== ALERT BOXES ===== */
+  .alert-box {
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert-box.warning { background: #FFF8E1; border-left: 5px solid var(--yellow); }
+  .alert-box.danger { background: #FFEBEE; border-left: 5px solid var(--red); }
+  .alert-box.success { background: #E8F5E9; border-left: 5px solid var(--green); }
+  .alert-box.info { background: #E3F2FD; border-left: 5px solid var(--blue); }
+  .alert-icon { font-size: 2rem; flex-shrink: 0; }
+  .alert-text strong { display: block; font-size: 1rem; font-weight: 900; margin-bottom: 4px; }
+  .alert-text p { font-size: 0.9rem; font-weight: 700; color: #444; line-height: 1.4; }
+
+  /* ===== BIG EMPHASIS CARD ===== */
+  .emphasis-big {
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+  }
+  .emphasis-big .big-icon { font-size: 5.5rem; display: block; margin-bottom: 10px; }
+  .emphasis-big h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    margin-bottom: 8px;
+  }
+  .emphasis-big p { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+
+  /* ===== MIDNIGHT BANNER ===== */
+  .midnight-banner {
+    background: linear-gradient(135deg, #1A237E, #283593);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    border: 3px solid #3949AB;
+  }
+  .midnight-banner .mid-icon { font-size: 4rem; display: block; margin-bottom: 8px; }
+  .midnight-banner h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: #FFD600;
+    margin-bottom: 8px;
+  }
+  .midnight-banner p { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+  /* ===== GOLYTELY BOTTLE ===== */
+  .golytely-bottle {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 2px solid #90CAF9;
+  }
+  .bottle-icon { font-size: 4rem; }
+  .bottle-info { flex: 1; }
+  .bottle-info h4 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: #1565C0; }
+  .bottle-info p { font-size: 0.9rem; font-weight: 700; color: #1976D2; margin-top: 4px; line-height: 1.4; }
+
+  /* ===== PILL CARD ===== */
+  .pill-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 2px solid #CE93D8;
+  }
+  .pill-icon { font-size: 3.5rem; }
+  .pill-info { flex: 1; }
+  .pill-info h4 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: #6A1B9A; }
+  .pill-info p { font-size: 0.9rem; font-weight: 700; color: #7B1FA2; margin-top: 4px; line-height: 1.4; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li span:first-child { font-size: 1.5rem; flex-shrink: 0; }
+
+  /* ===== STOOL CHART ===== */
+  .stool-chart-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border: 2px solid #B2EBF2;
+  }
+  .stool-chart-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .stool-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .stool-chart-header h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: #006064;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .stool-chart-header p { font-size: 0.85rem; font-weight: 700; color: #555; line-height: 1.4; }
+  .stool-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stool-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 4px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .stool-stage.bad { background: #FBE9E7; }
+  .stool-stage.warn { background: #FFF8E1; }
+  .stool-stage.ok { background: #FFFDE7; }
+  .stool-stage.great { background: #E0F7FA; border: 2px solid #4FC3F7; }
+  .stool-visual { position: relative; }
+  .target-glow svg { filter: drop-shadow(0 0 6px rgba(79,195,247,0.7)); }
+  .target-star {
+    position: absolute;
+    top: -8px; right: -8px;
+    font-size: 1.1rem;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+  .stool-label { font-family: 'Fredoka One', cursive; font-size: 0.72rem; line-height: 1.2; }
+  .stool-label.bad-label { color: #BF360C; }
+  .stool-label.warn-label { color: #E65100; }
+  .stool-label.ok-label { color: #F57F17; }
+  .stool-label.great-label { color: #006064; }
+  .stool-desc { font-size: 0.68rem; font-weight: 800; color: #555; line-height: 1.3; }
+  .stool-desc strong { color: #00838F; }
+  .stool-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #FFF3E0;
+    border-radius: 12px;
+    padding: 12px;
+    border-left: 4px solid var(--orange);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #444;
+    line-height: 1.4;
+  }
+  .stool-note span { font-size: 1.2rem; flex-shrink: 0; }
+
+  /* ===== NURSE CALL CARD ===== */
+  .nurse-card {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border-radius: 24px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    border: 3px solid var(--green);
+  }
+  .nurse-card .big-icon { font-size: 5rem; display: block; margin-bottom: 10px; }
+  .nurse-card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    color: #2E7D32;
+    margin-bottom: 8px;
+  }
+  .nurse-card p { font-size: 1rem; font-weight: 700; color: #388E3C; line-height: 1.5; }
+
+  /* ===== NPO BANNER ===== */
+  .npo-banner {
+    background: linear-gradient(135deg, #B71C1C, #C62828);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    border: 3px solid #EF9A9A;
+  }
+  .npo-banner .npo-icon { font-size: 4rem; display: block; margin-bottom: 8px; }
+  .npo-banner h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    color: white;
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .npo-banner p { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+  /* ===== CANCEL WARNING ===== */
+  .cancel-warning {
+    background: #FFF8E1;
+    border: 3px solid #FF8F00;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .cancel-warning .cw-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .cancel-warning h4 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: #E65100; margin-bottom: 6px; }
+  .cancel-warning p { font-size: 0.9rem; font-weight: 700; color: #555; line-height: 1.4; }
+
+  /* ===== NAV BUTTONS ===== */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+    background: rgba(245,240,232,0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #e0e0e0;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .nav-btn.prev { background: #ECEFF1; color: #546E7A; }
+  .nav-btn.next { background: var(--teal); color: white; }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  @media (max-width: 360px) {
+    .stool-stages { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HOME ====== -->
+<div id="home">
+  <div class="home-icon">🏨</div>
+  <h1 class="home-title">Inpatient<br>Bowel Prep Guide</h1>
+  <p class="home-subtitle">Guía de Preparación Intestinal para Pacientes Hospitalizados</p>
+  <button class="lang-btn-big en" onclick="startGuide('en')">
+    <span class="lang-name">English</span>
+  </button>
+  <button class="lang-btn-big es" onclick="startGuide('es')">
+    <span class="lang-name">Español</span>
+  </button>
+  <p class="hospital-note">After selecting your language, scroll down to keep reading.<br>Después de seleccionar su idioma, desplácese hacia abajo para continuar leyendo.</p>
+</div>
+
+<!-- ====== TIMELINE ====== -->
+<div id="timeline">
+  <div class="tl-header">
+    <h1 class="tl-header-title" id="tlTitle">Your Bowel Prep Plan</h1>
+    <p class="tl-header-sub" id="tlSub">Follow each step carefully</p>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar">
+    <div class="prog-step active" onclick="goToStep(0)">
+      <div class="prog-dot">💧</div>
+      <div class="prog-label" id="prog0">Day Before</div>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step" onclick="goToStep(1)">
+      <div class="prog-dot">🌙</div>
+      <div class="prog-label" id="prog1">Midnight</div>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step" onclick="goToStep(2)">
+      <div class="prog-dot">🌅</div>
+      <div class="prog-label" id="prog2">Morning Of</div>
+    </div>
+  </div>
+
+  <!-- ===== STEP 0: Day Before ===== -->
+  <div class="step-content active" id="step0">
+
+    <div class="day-banner" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border:2px solid #90CAF9">
+      <div class="day-banner-icon">📅</div>
+      <div class="day-banner-text" style="color:#1565C0">
+        <h2 id="s0title">The Day Before Your Procedure</h2>
+        <p id="s0sub">Clear liquids only + bowel preparation medicine</p>
+      </div>
+    </div>
+
+    <!-- Clear Liquids -->
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">💧 <span id="s0liqTitle">Clear Liquids ONLY Today</span></div>
+      <p style="font-size:0.9rem;font-weight:700;color:#555;margin-bottom:14px;line-height:1.5" id="s0liqDesc">You may NOT eat any solid food today. Only drink clear liquids all day long.</p>
+      <div class="liquid-grid">
+        <div class="liquid-item yes"><span class="emoji">💧</span><span id="liq1">Water</span></div>
+        <div class="liquid-item yes"><span class="emoji">🍵</span><span id="liq2">Clear Broth</span></div>
+        <div class="liquid-item yes"><span class="emoji">🫖</span><span id="liq3">Tea (no milk)</span></div>
+        <div class="liquid-item yes"><span class="emoji">☕</span><span id="liq4">Black Coffee</span></div>
+        <div class="liquid-item yes"><span class="emoji">🍋</span><span id="liq5">Apple Juice</span></div>
+        <div class="liquid-item yes"><span class="emoji">🟡</span><span id="liq6">Yellow Jello</span></div>
+        <div class="liquid-item yes"><span class="emoji">🫧</span><span id="liq7">Gatorade (not red)</span></div>
+        <div class="liquid-item yes"><span class="emoji">🧃</span><span id="liq8">White Grape Juice</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <p style="font-family:'Fredoka One',cursive;font-size:1rem;color:#C62828;margin-bottom:10px">🚫 <span id="noRedLabel">NO red or purple drinks!</span></p>
+        <div class="liquid-grid">
+          <div class="liquid-item no"><span class="emoji">🔴</span><span id="noLiq1">Red Drinks</span></div>
+          <div class="liquid-item no"><span class="emoji">🍇</span><span id="noLiq2">Purple Juice</span></div>
+          <div class="liquid-item no"><span class="emoji">🥛</span><span id="noLiq3">Milk</span></div>
+          <div class="liquid-item no"><span class="emoji">🥤</span><span id="noLiq4">Red Jello</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box danger">
+      <div class="alert-icon">🚨</div>
+      <div class="alert-text">
+        <strong id="noRedAlert">⛔ No Red or Purple Colors!</strong>
+        <p id="noRedText">Red and purple colors look like blood inside your colon. Your doctor will not be able to see clearly. This could cause the procedure to be CANCELLED.</p>
+      </div>
+    </div>
+
+    <!-- GoLytely -->
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">🧪 <span id="golytelyTitle">GoLytely Bowel Prep</span></div>
+
+      <div class="golytely-bottle">
+        <div class="bottle-icon">🫙</div>
+        <div class="bottle-info">
+          <h4 id="golytelyName">GoLytely — 4 Liters (1 Gallon)</h4>
+          <p id="golytelyDesc">This medicine cleans the inside of your colon. It will make you use the bathroom many times — this is NORMAL. You must drink the ENTIRE jug.</p>
+        </div>
+      </div>
+
+      <div class="time-tag">⏰ <span id="golytelyTime">Start at 4:00 PM</span></div>
+
+      <div class="prep-steps">
+        <div class="prep-step" style="background:#E3F2FD">
+          <div class="step-num" style="background:var(--blue)">1</div>
+          <div class="prep-step-body">
+            <strong id="gl1t">Mix GoLytely with Your Favorite Drink</strong>
+            <p id="gl1p">You can mix GoLytely with Gatorade, apple juice, or any clear beverage you like — just NOT red or purple colored drinks. This helps it taste better!</p>
+          </div>
+          <div class="step-icon">🫙</div>
+        </div>
+        <div class="prep-step" style="background:#E8F5E9">
+          <div class="step-num" style="background:var(--green)">2</div>
+          <div class="prep-step-body">
+            <strong id="gl2t">Drink One Glass Every 15 Minutes</strong>
+            <p id="gl2p">Pour one 8 oz glass (240 mL) and drink it every 15 minutes. Use a timer. Keep going until the entire jug is finished.</p>
+          </div>
+          <div class="step-icon">⏱️</div>
+        </div>
+        <div class="prep-step" style="background:#FFF8E1">
+          <div class="step-num" style="background:var(--orange)">3</div>
+          <div class="prep-step-body">
+            <strong id="gl3t">Stay Close to the Bathroom</strong>
+            <p id="gl3p">You will need to use the bathroom many times. Stay in your hospital room. A nurse can help you if needed.</p>
+          </div>
+          <div class="step-icon">🚽</div>
+        </div>
+        <div class="prep-step" style="background:#F3E5F5">
+          <div class="step-num" style="background:var(--purple)">4</div>
+          <div class="prep-step-body">
+            <strong id="gl4t">Finish BEFORE Midnight</strong>
+            <p id="gl4p">You MUST finish the entire GoLytely prep before midnight. Do not save any for the next morning.</p>
+          </div>
+          <div class="step-icon">🕛</div>
+        </div>
+      </div>
+
+      <div class="alert-box info">
+        <div class="alert-icon">💡</div>
+        <div class="alert-text">
+          <strong id="tipTitle">Tips to Help It Taste Better</strong>
+          <p id="tipText">Mix with cold Gatorade or apple juice. Drink through a straw. Suck on sugar-free hard candy between glasses. Keep it cold in the fridge — it tastes better chilled!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dulcolax -->
+    <div class="card">
+      <div class="card-title" style="color:var(--purple)">💊 <span id="dulcoTitle">Dulcolax Pill — 8:00 PM</span></div>
+      <div class="pill-card">
+        <div class="pill-icon">💊</div>
+        <div class="pill-info">
+          <h4 id="dulcoName">Dulcolax (Bisacodyl) 10 mg</h4>
+          <p id="dulcoDesc">Take 2 Dulcolax tablets (10 mg total) by mouth at 8:00 PM. A nurse will bring these to you. This medicine helps move things through your colon faster.</p>
+        </div>
+      </div>
+      <div class="time-tag purple">⏰ <span id="dulcoTime">Take at 8:00 PM</span></div>
+      <div class="alert-box warning">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text">
+          <strong id="dulcoWarnT">Dulcolax works best when taken WITH GoLytely</strong>
+          <p id="dulcoWarnP">Take the Dulcolax at 8:00 PM while you are still drinking the GoLytely prep. Together they clean your colon more completely.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancel warning -->
+    <div class="cancel-warning">
+      <div class="cw-icon">❗</div>
+      <div>
+        <h4 id="cancelT">Incomplete Prep = Cancelled Procedure</h4>
+        <p id="cancelP">If your colon is not clean enough, your procedure WILL be cancelled and rescheduled. This means waiting longer for your care. Please finish ALL of the GoLytely and take the Dulcolax pill to avoid this.</p>
+      </div>
+    </div>
+
+  </div><!-- end step0 -->
+
+  <!-- ===== STEP 1: Midnight ===== -->
+  <div class="step-content" id="step1">
+
+    <div class="day-banner" style="background:linear-gradient(135deg,#1A237E,#283593);border:2px solid #3949AB">
+      <div class="day-banner-icon">🌙</div>
+      <div class="day-banner-text" style="color:white">
+        <h2 id="s1title">Midnight — NOTHING by Mouth</h2>
+        <p id="s1sub" style="color:rgba(255,255,255,0.85)">After midnight, your stomach must be completely empty</p>
+      </div>
+    </div>
+
+    <!-- NPO Banner -->
+    <div class="npo-banner">
+      <span class="npo-icon">🚫🍽️</span>
+      <h3 id="npoTitle">STRICT NPO After Midnight</h3>
+      <p id="npoText">NPO means "Nothing by Mouth." After midnight you must NOT eat or drink ANYTHING — no water, no medicine with water, no gum, no mints. Nothing at all.</p>
+    </div>
+
+    <div class="alert-box danger">
+      <div class="alert-icon">⛔</div>
+      <div class="alert-text">
+        <strong id="npoWarnT">If You Eat or Drink After Midnight:</strong>
+        <p id="npoWarnP">Your procedure WILL be cancelled. Food or liquid in your stomach is dangerous during sedation. It can go into your lungs and cause serious harm. This is for your safety.</p>
+      </div>
+    </div>
+
+    <!-- Midnight checklist -->
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">✅ <span id="midCheckT">Before Midnight — Complete These</span></div>
+      <ul class="checklist">
+        <li><span>🫙</span><span id="mc1">Finish ALL of the GoLytely solution</span></li>
+        <li><span>💊</span><span id="mc2">Take Dulcolax 10 mg pills (if not already taken at 8 PM)</span></li>
+        <li><span>💧</span><span id="mc3">Drink your last sip of water or clear liquid before midnight</span></li>
+        <li><span>🔔</span><span id="mc4">Tell your nurse when your prep is finished</span></li>
+        <li><span>📋</span><span id="mc5">Note the color of your last bowel movement — you will need to tell your nurse in the morning</span></li>
+      </ul>
+    </div>
+
+    <!-- Midnight banner -->
+    <div class="midnight-banner">
+      <span class="mid-icon">🕛</span>
+      <h3 id="midTitle">12:00 AM — STOP Everything</h3>
+      <p id="midText">When the clock hits midnight, stop all eating and drinking immediately. Keep your stomach empty until after your procedure.</p>
+    </div>
+
+    <div class="cancel-warning">
+      <div class="cw-icon">❗</div>
+      <div>
+        <h4 id="cancel2T">Not Finishing Prep = Cancelled Procedure</h4>
+        <p id="cancel2P">If your colon is not clean by the morning, your doctor may need to cancel and reschedule. Finishing all the prep before midnight is the single most important thing you can do.</p>
+      </div>
+    </div>
+
+  </div><!-- end step1 -->
+
+  <!-- ===== STEP 2: Morning Of ===== -->
+  <div class="step-content" id="step2">
+
+    <div class="day-banner" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border:2px solid #FFCC80">
+      <div class="day-banner-icon">🌅</div>
+      <div class="day-banner-text" style="color:#E65100">
+        <h2 id="s2title">Morning of Your Procedure</h2>
+        <p id="s2sub">Stay NPO. Tell your nurse about your last bowel movement.</p>
+      </div>
+    </div>
+
+    <!-- NPO reminder -->
+    <div class="npo-banner">
+      <span class="npo-icon">🚫</span>
+      <h3 id="morningNpoT">Still NPO — Nothing by Mouth</h3>
+      <p id="morningNpoP">Your procedure is scheduled for around noon or early afternoon. Keep your stomach completely empty until after the procedure.</p>
+    </div>
+
+    <!-- Report to nurse -->
+    <div class="nurse-card">
+      <span class="big-icon">🩺</span>
+      <h3 id="nurseTitle">Tell Your Nurse the Color of Your Last Bowel Movement</h3>
+      <p id="nurseText">This is very important! Your nurse and doctor need to know if the prep worked well enough. Look at the chart below and tell your nurse which stage you reached.</p>
+    </div>
+
+    <!-- Stool chart -->
+    <div class="stool-chart-card">
+      <div class="stool-chart-header">
+        <div class="stool-icon">🎯</div>
+        <div>
+          <h3 id="stoolTitle">What Did Your Last Bowel Movement Look Like?</h3>
+          <p id="stoolSub">Show this chart to your nurse. The goal is the last two stages — clear or pale yellow liquid.</p>
+        </div>
+      </div>
+      <div class="stool-stages">
+        <div class="stool-stage bad">
+          <div class="stool-visual">
+            <svg viewBox="0 0 80 60" width="80" height="60">
+              <ellipse cx="40" cy="35" rx="30" ry="18" fill="#8B4513" opacity="0.9"/>
+              <ellipse cx="28" cy="28" rx="14" ry="9" fill="#A0522D" opacity="0.9"/>
+              <ellipse cx="52" cy="30" rx="10" ry="7" fill="#8B4513" opacity="0.8"/>
+              <text x="40" y="55" text-anchor="middle" font-size="8" fill="#666">solid</text>
+            </svg>
+          </div>
+          <div class="stool-label bad-label" id="sc1">❌ Solid / Dark</div>
+          <div class="stool-desc" id="sc1d">Not ready. Tell nurse NOW.</div>
+        </div>
+        <div class="stool-stage warn">
+          <div class="stool-visual">
+            <svg viewBox="0 0 80 60" width="80" height="60">
+              <ellipse cx="40" cy="38" rx="32" ry="14" fill="#C8893A" opacity="0.75"/>
+              <ellipse cx="25" cy="32" rx="16" ry="8" fill="#D4954A" opacity="0.7"/>
+              <text x="40" y="55" text-anchor="middle" font-size="8" fill="#666">mushy</text>
+            </svg>
+          </div>
+          <div class="stool-label warn-label" id="sc2">⚠️ Brown / Soft</div>
+          <div class="stool-desc" id="sc2d">Not ready. Tell nurse.</div>
+        </div>
+        <div class="stool-stage ok">
+          <div class="stool-visual">
+            <svg viewBox="0 0 80 60" width="80" height="60">
+              <ellipse cx="40" cy="38" rx="32" ry="12" fill="#F5D78E" opacity="0.6"/>
+              <ellipse cx="30" cy="33" rx="18" ry="7" fill="#F0CB7A" opacity="0.5"/>
+              <text x="40" y="55" text-anchor="middle" font-size="8" fill="#666">cloudy</text>
+            </svg>
+          </div>
+          <div class="stool-label ok-label" id="sc3">🟡 Cloudy Yellow</div>
+          <div class="stool-desc" id="sc3d">Almost ready. Tell nurse.</div>
+        </div>
+        <div class="stool-stage great">
+          <div class="stool-visual target-glow">
+            <svg viewBox="0 0 80 60" width="80" height="60">
+              <ellipse cx="40" cy="40" rx="30" ry="10" fill="#B3E5FC" opacity="0.5"/>
+              <ellipse cx="40" cy="37" rx="28" ry="8" fill="#E1F5FE" opacity="0.6"/>
+              <path d="M20,35 Q30,30 40,33 Q50,36 60,33" stroke="#4FC3F7" stroke-width="1.5" fill="none" opacity="0.7"/>
+              <path d="M22,39 Q32,34 42,37 Q52,40 62,37" stroke="#4FC3F7" stroke-width="1" fill="none" opacity="0.5"/>
+              <text x="40" y="55" text-anchor="middle" font-size="8" fill="#666">clear</text>
+            </svg>
+            <div class="target-star">⭐</div>
+          </div>
+          <div class="stool-label great-label" id="sc4">✅ Clear / Pale</div>
+          <div class="stool-desc" id="sc4d"><strong>GOAL! Ready to go.</strong></div>
+        </div>
+      </div>
+      <div class="stool-note">
+        <span>⚠️</span>
+        <p id="stoolNote">If your last bowel movement was dark, solid, or brown — tell your nurse right away. Your doctor may order more prep medicine before the procedure.</p>
+      </div>
+    </div>
+
+    <!-- If not clear -->
+    <div class="alert-box warning">
+      <div class="alert-icon">🔔</div>
+      <div class="alert-text">
+        <strong id="notClearT">If Your Prep Is NOT Clear — Do Not Worry</strong>
+        <p id="notClearP">Tell your nurse and the medical team. They may give you more bowel prep medicine. Do not try to fix this on your own. Your care team will help you.</p>
+      </div>
+    </div>
+
+    <!-- Morning checklist -->
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">📋 <span id="morningCheckT">Morning Checklist</span></div>
+      <ul class="checklist">
+        <li><span>🚫</span><span id="mch1">Continue NPO — no food, no water, no gum</span></li>
+        <li><span>🩺</span><span id="mch2">Tell your nurse the color of your last bowel movement</span></li>
+        <li><span>💊</span><span id="mch3">Only take medicines that your doctor has approved with a tiny sip of water</span></li>
+        <li><span>🛏️</span><span id="mch4">Stay in your hospital room and rest — your procedure is around noon or early afternoon</span></li>
+        <li><span>❓</span><span id="mch5">Ask your nurse if you have any questions or concerns</span></li>
+      </ul>
+    </div>
+
+    <!-- Procedure timing -->
+    <div class="emphasis-big" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:2px solid var(--green)">
+      <span class="big-icon">🕛</span>
+      <h3 style="color:#2E7D32" id="timingT">Procedure Time: Around Noon</h3>
+      <p style="color:#388E3C" id="timingP">Your procedure is generally scheduled for noon to early afternoon. Remain NPO (nothing by mouth) the entire morning until your procedure is done.</p>
+    </div>
+
+    <div class="alert-box success">
+      <div class="alert-icon">🎉</div>
+      <div class="alert-text">
+        <strong id="doneT">You Did It!</strong>
+        <p id="doneP">Completing your bowel prep is an important part of your care. Your doctor will be able to see clearly and give you the best results. You can do this!</p>
+      </div>
+    </div>
+
+  </div><!-- end step2 -->
+
+  <!-- Nav buttons -->
+  <div class="nav-buttons">
+    <button class="nav-btn prev" id="prevBtn" onclick="changeStep(-1)" disabled>← <span id="prevLabel">Back</span></button>
+    <button class="nav-btn next" id="nextBtn" onclick="changeStep(1)"><span id="nextLabel">Next</span> →</button>
+  </div>
+
+</div><!-- end timeline -->
+
+<script>
+  let currentLang = 'en';
+  let currentStep = 0;
+  const totalSteps = 3;
+
+  function scrollToTimeline() {
+    document.getElementById('timeline').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function startGuide(lang) {
+    currentLang = lang;
+    currentStep = 0;
+    applyTranslation(lang);
+    updateStep();
+    scrollToTimeline();
+  }
+
+  function applyTranslation(lang) {
+    const t = translations[lang];
+    for (const key in t) {
+      const el = document.getElementById(key);
+      if (el) el.textContent = t[key];
+    }
+  }
+
+  function goToStep(n) {
+    currentStep = n;
+    updateStep();
+    scrollToTimeline();
+  }
+
+  function changeStep(dir) {
+    const newStep = currentStep + dir;
+    if (newStep >= 0 && newStep < totalSteps) {
+      currentStep = newStep;
+      updateStep();
+      scrollToTimeline();
+    }
+  }
+
+  function updateStep() {
+    document.querySelectorAll('.step-content').forEach((el, i) => {
+      el.classList.toggle('active', i === currentStep);
+    });
+    document.querySelectorAll('.prog-step').forEach((el, i) => {
+      el.classList.toggle('active', i === currentStep);
+      el.classList.toggle('done', i < currentStep);
+    });
+    const t = translations[currentLang];
+    document.getElementById('prevBtn').disabled = currentStep === 0;
+    document.getElementById('nextBtn').disabled = currentStep === totalSteps - 1;
+    document.getElementById('prevLabel').textContent = t.prevLabel;
+    document.getElementById('nextLabel').textContent = currentStep === totalSteps - 1
+      ? (currentLang === 'es' ? '¡Listo!' : 'Done!')
+      : t.nextLabel;
+    document.getElementById('nextBtn').style.background = currentStep === totalSteps - 1 ? 'var(--green)' : 'var(--teal)';
+  }
+
+  const translations = {
+    en: {
+      tlTitle: 'Your Bowel Prep Plan',
+      tlSub: 'Follow each step carefully',
+      prog0: 'Day\nBefore',
+      prog1: 'Mid-\nnight',
+      prog2: 'Morning\nOf',
+      // Step 0
+      s0title: 'The Day Before Your Procedure',
+      s0sub: 'Clear liquids only + bowel preparation medicine',
+      s0liqTitle: 'Clear Liquids ONLY Today',
+      s0liqDesc: 'You may NOT eat any solid food today. Only drink clear liquids all day long.',
+      liq1:'Water', liq2:'Clear Broth', liq3:'Tea (no milk)', liq4:'Black Coffee',
+      liq5:'Apple Juice', liq6:'Yellow Jello', liq7:'Gatorade (not red)', liq8:'White Grape Juice',
+      noRedLabel: 'NO red or purple drinks!',
+      noLiq1:'Red Drinks', noLiq2:'Purple Juice', noLiq3:'Milk', noLiq4:'Red Jello',
+      noRedAlert: '⛔ No Red or Purple Colors!',
+      noRedText: 'Red and purple colors look like blood inside your colon. Your doctor will not be able to see clearly. This could cause the procedure to be CANCELLED.',
+      golytelyTitle: 'GoLytely Bowel Prep',
+      golytelyName: 'GoLytely — 4 Liters (1 Gallon)',
+      golytelyDesc: 'This medicine cleans the inside of your colon. It will make you use the bathroom many times — this is NORMAL. You must drink the ENTIRE jug.',
+      golytelyTime: 'Start at 4:00 PM',
+      gl1t: 'Mix GoLytely with Your Favorite Drink',
+      gl1p: 'You can mix GoLytely with Gatorade, apple juice, or any clear beverage you like — just NOT red or purple colored drinks. This helps it taste better!',
+      gl2t: 'Drink One Glass Every 15 Minutes',
+      gl2p: 'Pour one 8 oz glass (240 mL) and drink it every 15 minutes. Use a timer. Keep going until the entire jug is finished.',
+      gl3t: 'Stay Close to the Bathroom',
+      gl3p: 'You will need to use the bathroom many times. Stay in your hospital room. A nurse can help you if needed.',
+      gl4t: 'Finish BEFORE Midnight',
+      gl4p: 'You MUST finish the entire GoLytely prep before midnight. Do not save any for the next morning.',
+      tipTitle: 'Tips to Help It Taste Better',
+      tipText: 'Mix with cold Gatorade or apple juice. Drink through a straw. Suck on sugar-free hard candy between glasses. Keep it cold in the fridge — it tastes better chilled!',
+      dulcoTitle: 'Dulcolax Pill — 8:00 PM',
+      dulcoName: 'Dulcolax (Bisacodyl) 10 mg',
+      dulcoDesc: 'Take 2 Dulcolax tablets (10 mg total) by mouth at 8:00 PM. A nurse will bring these to you. This medicine helps move things through your colon faster.',
+      dulcoTime: 'Take at 8:00 PM',
+      dulcoWarnT: 'Dulcolax works best when taken WITH GoLytely',
+      dulcoWarnP: 'Take the Dulcolax at 8:00 PM while you are still drinking the GoLytely prep. Together they clean your colon more completely.',
+      cancelT: 'Incomplete Prep = Cancelled Procedure',
+      cancelP: 'If your colon is not clean enough, your procedure WILL be cancelled and rescheduled. This means waiting longer for your care. Please finish ALL of the GoLytely and take the Dulcolax pill to avoid this.',
+      // Step 1
+      s1title: 'Midnight — NOTHING by Mouth',
+      s1sub: 'After midnight, your stomach must be completely empty',
+      npoTitle: 'STRICT NPO After Midnight',
+      npoText: 'NPO means "Nothing by Mouth." After midnight you must NOT eat or drink ANYTHING — no water, no medicine with water, no gum, no mints. Nothing at all.',
+      npoWarnT: 'If You Eat or Drink After Midnight:',
+      npoWarnP: 'Your procedure WILL be cancelled. Food or liquid in your stomach is dangerous during sedation. It can go into your lungs and cause serious harm. This is for your safety.',
+      midCheckT: 'Before Midnight — Complete These',
+      mc1: 'Finish ALL of the GoLytely solution',
+      mc2: 'Take Dulcolax 10 mg pills (if not already taken at 8 PM)',
+      mc3: 'Drink your last sip of water or clear liquid before midnight',
+      mc4: 'Tell your nurse when your prep is finished',
+      mc5: 'Note the color of your last bowel movement — you will need to tell your nurse in the morning',
+      midTitle: '12:00 AM — STOP Everything',
+      midText: 'When the clock hits midnight, stop all eating and drinking immediately. Keep your stomach empty until after your procedure.',
+      cancel2T: 'Not Finishing Prep = Cancelled Procedure',
+      cancel2P: 'If your colon is not clean by the morning, your doctor may need to cancel and reschedule. Finishing all the prep before midnight is the single most important thing you can do.',
+      // Step 2
+      s2title: 'Morning of Your Procedure',
+      s2sub: 'Stay NPO. Tell your nurse about your last bowel movement.',
+      morningNpoT: 'Still NPO — Nothing by Mouth',
+      morningNpoP: 'Your procedure is scheduled for around noon or early afternoon. Keep your stomach completely empty until after the procedure.',
+      nurseTitle: 'Tell Your Nurse the Color of Your Last Bowel Movement',
+      nurseText: 'This is very important! Your nurse and doctor need to know if the prep worked well enough. Look at the chart below and tell your nurse which stage you reached.',
+      stoolTitle: 'What Did Your Last Bowel Movement Look Like?',
+      stoolSub: 'Show this chart to your nurse. The goal is the last two stages — clear or pale yellow liquid.',
+      sc1: '❌ Solid / Dark', sc1d: 'Not ready. Tell nurse NOW.',
+      sc2: '⚠️ Brown / Soft', sc2d: 'Not ready. Tell nurse.',
+      sc3: '🟡 Cloudy Yellow', sc3d: 'Almost ready. Tell nurse.',
+      sc4: '✅ Clear / Pale', sc4d: 'GOAL! Ready to go.',
+      stoolNote: 'If your last bowel movement was dark, solid, or brown — tell your nurse right away. Your doctor may order more prep medicine before the procedure.',
+      notClearT: 'If Your Prep Is NOT Clear — Do Not Worry',
+      notClearP: 'Tell your nurse and the medical team. They may give you more bowel prep medicine. Do not try to fix this on your own. Your care team will help you.',
+      morningCheckT: 'Morning Checklist',
+      mch1: 'Continue NPO — no food, no water, no gum',
+      mch2: 'Tell your nurse the color of your last bowel movement',
+      mch3: 'Only take medicines that your doctor has approved with a tiny sip of water',
+      mch4: 'Stay in your hospital room and rest — your procedure is around noon or early afternoon',
+      mch5: 'Ask your nurse if you have any questions or concerns',
+      timingT: 'Procedure Time: Around Noon',
+      timingP: 'Your procedure is generally scheduled for noon to early afternoon. Remain NPO (nothing by mouth) the entire morning until your procedure is done.',
+      doneT: 'You Did It!',
+      doneP: 'Completing your bowel prep is an important part of your care. Your doctor will be able to see clearly and give you the best results. You can do this!',
+      prevLabel: 'Back',
+      nextLabel: 'Next',
+    },
+    es: {
+      tlTitle: 'Su Plan de Preparación Intestinal',
+      tlSub: 'Siga cada paso con cuidado',
+      prog0: 'Día\nAntes',
+      prog1: 'Media-\nnoche',
+      prog2: 'Mañana\ndel Día',
+      // Step 0
+      s0title: 'El Día Antes de su Procedimiento',
+      s0sub: 'Solo líquidos claros + medicamento de preparación intestinal',
+      s0liqTitle: 'HOY Solo Líquidos Claros',
+      s0liqDesc: 'NO puede comer alimentos sólidos hoy. Solo tome líquidos claros durante todo el día.',
+      liq1:'Agua', liq2:'Caldo Claro', liq3:'Té (sin leche)', liq4:'Café Negro',
+      liq5:'Jugo de Manzana', liq6:'Gelatina Amarilla', liq7:'Gatorade (no rojo)', liq8:'Jugo de Uva Blanca',
+      noRedLabel: '¡NO bebidas rojas ni moradas!',
+      noLiq1:'Bebidas Rojas', noLiq2:'Jugo Morado', noLiq3:'Leche', noLiq4:'Gelatina Roja',
+      noRedAlert: '⛔ ¡No Colores Rojos ni Morados!',
+      noRedText: 'Los colores rojos y morados se parecen a sangre dentro del colon. Su médico no podrá ver con claridad. Esto podría causar la CANCELACIÓN del procedimiento.',
+      golytelyTitle: 'Preparación con GoLytely',
+      golytelyName: 'GoLytely — 4 Litros (1 Galón)',
+      golytelyDesc: 'Este medicamento limpia el interior de su colon. Tendrá que ir al baño muchas veces — esto es NORMAL. Debe tomar el recipiente COMPLETO.',
+      golytelyTime: 'Empiece a las 4:00 PM',
+      gl1t: 'Mezcle GoLytely con su Bebida Favorita',
+      gl1p: 'Puede mezclar GoLytely con Gatorade, jugo de manzana o cualquier bebida clara que le guste — solo NO bebidas de color rojo o morado. ¡Esto ayuda a que sepa mejor!',
+      gl2t: 'Tome un Vaso Cada 15 Minutos',
+      gl2p: 'Sirva un vaso de 8 oz (240 mL) y tómelo cada 15 minutos. Use un temporizador. Continúe hasta que termine todo el recipiente.',
+      gl3t: 'Quédese Cerca del Baño',
+      gl3p: 'Necesitará ir al baño muchas veces. Quédese en su habitación del hospital. Una enfermera puede ayudarle si lo necesita.',
+      gl4t: 'Termine ANTES de la Medianoche',
+      gl4p: 'DEBE terminar toda la preparación de GoLytely antes de la medianoche. No guarde nada para la mañana siguiente.',
+      tipTitle: 'Consejos para Mejor Sabor',
+      tipText: 'Mezcle con Gatorade frío o jugo de manzana. Beba con un popote. Chupe caramelos duros sin azúcar entre vasos. ¡Manténgalo frío en el refrigerador — sabe mejor frío!',
+      dulcoTitle: 'Pastilla de Dulcolax — 8:00 PM',
+      dulcoName: 'Dulcolax (Bisacodilo) 10 mg',
+      dulcoDesc: 'Tome 2 pastillas de Dulcolax (10 mg en total) por la boca a las 8:00 PM. Una enfermera se las traerá. Este medicamento ayuda a que las cosas se muevan más rápido por su colon.',
+      dulcoTime: 'Tome a las 8:00 PM',
+      dulcoWarnT: 'Dulcolax funciona mejor cuando se toma CON GoLytely',
+      dulcoWarnP: 'Tome el Dulcolax a las 8:00 PM mientras todavía está tomando la preparación de GoLytely. Juntos limpian el colon de manera más completa.',
+      cancelT: 'Preparación Incompleta = Procedimiento Cancelado',
+      cancelP: 'Si su colon no está suficientemente limpio, su procedimiento SERÁ cancelado y reprogramado. Esto significa esperar más tiempo para su atención. Por favor termine TODO el GoLytely y tome la pastilla de Dulcolax para evitar esto.',
+      // Step 1
+      s1title: 'Medianoche — NADA por la Boca',
+      s1sub: 'Después de la medianoche, su estómago debe estar completamente vacío',
+      npoTitle: 'NPO ESTRICTO Después de Medianoche',
+      npoText: 'NPO significa "Nada por la Boca." Después de medianoche NO debe comer ni beber NADA — ni agua, ni medicamentos con agua, ni chicle, ni mentas. Absolutamente nada.',
+      npoWarnT: 'Si Come o Bebe Después de la Medianoche:',
+      npoWarnP: 'Su procedimiento SERÁ cancelado. Los alimentos o líquidos en el estómago son peligrosos durante la sedación. Pueden ir a sus pulmones y causar daño grave. Esto es por su seguridad.',
+      midCheckT: 'Antes de Medianoche — Complete Esto',
+      mc1: 'Termine TODA la solución de GoLytely',
+      mc2: 'Tome las pastillas de Dulcolax 10 mg (si no las tomó a las 8 PM)',
+      mc3: 'Tome su último sorbo de agua o líquido claro antes de medianoche',
+      mc4: 'Dígale a su enfermera cuando haya terminado la preparación',
+      mc5: 'Note el color de su última evacuación — necesitará decírselo a su enfermera por la mañana',
+      midTitle: '12:00 AM — DETENGA Todo',
+      midText: 'Cuando el reloj marque la medianoche, deje de comer y beber inmediatamente. Mantenga su estómago vacío hasta después de su procedimiento.',
+      cancel2T: 'No Terminar la Preparación = Procedimiento Cancelado',
+      cancel2P: 'Si su colon no está limpio para la mañana, su médico puede necesitar cancelar y reprogramar. Terminar toda la preparación antes de medianoche es lo más importante que puede hacer.',
+      // Step 2
+      s2title: 'Mañana de su Procedimiento',
+      s2sub: 'Continúe NPO. Dígale a su enfermera sobre su última evacuación.',
+      morningNpoT: 'Todavía NPO — Nada por la Boca',
+      morningNpoP: 'Su procedimiento está programado para alrededor del mediodía o a principios de la tarde. Mantenga su estómago completamente vacío hasta después del procedimiento.',
+      nurseTitle: 'Dígale a Su Enfermera el Color de Su Última Evacuación',
+      nurseText: '¡Esto es muy importante! Su enfermera y médico necesitan saber si la preparación funcionó bien. Mire la tabla abajo y dígale a su enfermera qué etapa alcanzó.',
+      stoolTitle: '¿Cómo se Veía Su Última Evacuación?',
+      stoolSub: 'Muestre esta tabla a su enfermera. La meta son las últimas dos etapas — líquido claro o amarillo pálido.',
+      sc1: '❌ Sólido / Oscuro', sc1d: 'No listo. Diga a la enfermera YA.',
+      sc2: '⚠️ Café / Blando', sc2d: 'No listo. Diga a la enfermera.',
+      sc3: '🟡 Amarillo Turbio', sc3d: 'Casi listo. Diga a la enfermera.',
+      sc4: '✅ Claro / Pálido', sc4d: '¡META! Listo para continuar.',
+      stoolNote: 'Si su última evacuación fue oscura, sólida o café — dígale a su enfermera de inmediato. Su médico puede ordenar más medicamento de preparación antes del procedimiento.',
+      notClearT: 'Si Su Preparación NO Está Clara — No Se Preocupe',
+      notClearP: 'Dígale a su enfermera y al equipo médico. Es posible que le den más medicamento de preparación intestinal. No intente solucionar esto por su cuenta. Su equipo de atención le ayudará.',
+      morningCheckT: 'Lista de la Mañana',
+      mch1: 'Continúe NPO — sin comida, sin agua, sin chicle',
+      mch2: 'Dígale a su enfermera el color de su última evacuación',
+      mch3: 'Solo tome los medicamentos que su médico haya aprobado con un pequeño sorbo de agua',
+      mch4: 'Quédese en su habitación del hospital y descanse — su procedimiento es alrededor del mediodía o principios de la tarde',
+      mch5: 'Pregúntele a su enfermera si tiene alguna pregunta o preocupación',
+      timingT: 'Hora del Procedimiento: Alrededor del Mediodía',
+      timingP: 'Su procedimiento generalmente está programado para el mediodía o principios de la tarde. Permanezca NPO (nada por la boca) toda la mañana hasta que se complete el procedimiento.',
+      doneT: '¡Lo Logró!',
+      doneP: 'Completar la preparación intestinal es una parte importante de su atención. Su médico podrá ver claramente y darle los mejores resultados. ¡Usted puede hacerlo!',
+      prevLabel: 'Atrás',
+      nextLabel: 'Siguiente',
+    }
+  };
+</script>
+</body>
+</html>
